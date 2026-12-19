@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8a3b12">
+<title>Love at First Bite – Menu</title>
+<style>
+  :root{
+    --brand:#8a3b12; --brand-2:#c2571a; --accent:#f4a61d;
+    --bg:#fff7ec; --card:#ffffff; --ink:#2b1a10; --muted:#7a6656;
+    --line:#f0dfc8; --green:#1f8a3b; --veg:#1e9e3e; --nonveg:#c62828;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:var(--bg);color:var(--ink);
+    padding-bottom:calc(90px + env(safe-area-inset-bottom));
+  }
+
+  /* Header + tabs */
+  .top{position:sticky;top:0;z-index:20;background:var(--brand);box-shadow:0 2px 8px rgba(0,0,0,.2)}
+  header{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top));color:#fff;
+  }
+  header h1{font-size:19px;font-weight:800;letter-spacing:.2px;line-height:1.2}
+  header small{display:block;font-size:11px;font-weight:500;opacity:.8;margin-top:2px}
+  .badge{
+    background:var(--accent);color:#3a2000;font-weight:800;font-size:13px;
+    padding:6px 12px;border-radius:999px;white-space:nowrap;
+  }
+  .badge[hidden]{display:none}
+  nav{
+    display:flex;gap:8px;overflow-x:auto;padding:0 12px 10px;scrollbar-width:none;
+  }
+  nav::-webkit-scrollbar{display:none}
+  nav button{
+    flex:0 0 auto;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;
+    padding:7px 14px;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;
+  }
+  nav button.active{background:var(--accent);border-color:var(--accent);color:#3a2000}
+
+  /* Menu */
+  main{padding:8px 14px}
+  section{scroll-margin-top:118px;padding-top:14px}
+  section h2{
+    font-size:20px;color:var(--brand);margin:6px 0 10px;
+    display:flex;align-items:center;gap:8px;
+  }
+  section h2::after{content:"";flex:1;height:2px;background:var(--line);border-radius:2px}
+  .item{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:12px;margin-bottom:10px;box-shadow:0 1px 3px rgba(138,59,18,.06);
+  }
+  .item-head{display:flex;gap:8px;align-items:flex-start}
+  .dot{
+    flex:0 0 auto;width:16px;height:16px;border:2px solid var(--veg);border-radius:3px;
+    display:grid;place-items:center;margin-top:3px;
+  }
+  .dot::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--veg)}
+  .dot.nonveg{border-color:var(--nonveg)}
+  .dot.nonveg::after{background:var(--nonveg)}
+  .item-name{font-size:16px;font-weight:700;line-height:1.3}
+  .item-desc{font-size:13px;color:var(--muted);margin-top:2px;line-height:1.35}
+  .opts{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+  .opt{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .opt-info{font-size:14px;color:var(--muted)}
+  .opt-info b{color:var(--ink);font-size:16px;margin-left:6px}
+
+  .add{
+    min-width:84px;height:34px;border:1.5px solid var(--green);background:#f1fbf3;color:var(--green);
+    font-weight:800;font-size:14px;border-radius:9px;cursor:pointer;letter-spacing:.5px;
+  }
+  .add:active{transform:scale(.96)}
+  .qty{
+    display:inline-flex;align-items:center;justify-content:space-between;min-width:84px;height:34px;
+    background:var(--green);color:#fff;border-radius:9px;overflow:hidden;
+  }
+  .qty button{
+    width:32px;height:100%;border:0;background:transparent;color:#fff;
+    font-size:20px;font-weight:700;cursor:pointer;
+  }
+  .qty button:active{background:rgba(0,0,0,.18)}
+  .qty span{font-weight:800;font-size:15px;min-width:18px;text-align:center}
+
+  /* Bottom bar */
+  .bar{
+    position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--green);color:#fff;
+    padding:12px 16px;padding-bottom:calc(12px + env(safe-area-inset-bottom));
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    box-shadow:0 -3px 14px rgba(0,0,0,.25);
+    transform:translateY(110%);transition:transform .25s ease;
+  }
+  .bar.show{transform:translateY(0)}
+  .bar-info{line-height:1.2}
+  .bar-info small{display:block;font-size:12px;opacity:.9}
+  .bar-info strong{font-size:19px}
+  .wa{
+    border:0;background:#fff;color:var(--green);font-weight:800;font-size:15px;
+    padding:12px 16px;border-radius:11px;cursor:pointer;display:flex;align-items:center;gap:7px;
+  }
+  .wa:active{transform:scale(.97)}
+  .wa svg{width:20px;height:20px;fill:currentColor}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <header>
+    <h1 id="shopName">Love at First Bite<small id="tagline"></small></h1>
+    <span class="badge" id="tableBadge" hidden></span>
+  </header>
+  <nav id="tabs"></nav>
+</div>
+
+<main id="menu"></main>
+
+<div class="bar" id="bar">
+  <div class="bar-info">
+    <small id="barCount">0 items</small>
+    <strong id="barTotal">₹0</strong>
+  </div>
+  <button class="wa" id="orderBtn">
+    <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.2-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg>
+    Order on WhatsApp
+  </button>
+</div>
+
+<script>
+/* =====================================================================
+   EDIT HERE: SHOP SETTINGS + MENU
+   - Change prices by editing the numbers in "options".
+   - veg: true = green dot, false = red (non-veg) dot.
+   - Items with one price use a single option with label "".
+   ===================================================================== */
+const CONFIG = {
+  shopName: "Love at First Bite",
+  tagline: "Belgium Waffles & Waffle Sandwiches",
+  whatsapp: "916300293392",          // country code + number, no + or spaces
+  currency: "₹"
+};
+
+const MENU = [
+  {
+    category: "Belgium Waffle",
+    items: [
+      { id:"bw1",  name:"Waffle With Sprinkles",  desc:"Crisp waffle topped with colourful sprinkles.",        veg:true, options:[{label:"Mini",price:49},{label:"Pocket",price:59}] },
+      { id:"bw2",  name:"Triple Waffle",          desc:"Dark, milk and white chocolate in one waffle.",        veg:true, options:[{label:"Mini",price:69},{label:"Pocket",price:89}] },
+      { id:"bw3",  name:"Dark & White Delight",   desc:"Dark and white chocolate drizzle.",                    veg:true, options:[{label:"Mini",price:69},{label:"Pocket",price:89}] },
+      { id:"bw4",  name:"Milk & Dark Delight",    desc:"Milk and dark chocolate drizzle.",                     veg:true, options:[{label:"Mini",price:69},{label:"Pocket",price:89}] },
+      { id:"bw5",  name:"Milk & White Delight",   desc:"Milk and white chocolate drizzle.",                    veg:true, options:[{label:"Mini",price:69},{label:"Pocket",price:89}] },
+      { id:"bw6",  name:"Ultimate Oreo",          desc:"Crushed Oreo, cream and chocolate sauce.",             veg:true, options:[{label:"Mini",price:79},{label:"Pocket",price:99}] },
+      { id:"bw7",  name:"Kitkat Crunch",          desc:"Crunchy KitKat pieces with chocolate sauce.",          veg:true, options:[{label:"Mini",price:89},{label:"Pocket",price:109}] },
+      { id:"bw8",  name:"Naughty Nutella",        desc:"Loaded with rich, creamy Nutella.",                    veg:true, options:[{label:"Mini",price:89},{label:"Pocket",price:109}] },
+      { id:"bw9",  name:"Blueberry Waffle",       desc:"Sweet blueberry topping on a warm waffle.",            veg:true, options:[{label:"Mini",price:89},{label:"Pocket",price:109}] },
+      { id:"bw10", name:"Cookies & Chips Waffle", desc:"Cookie crumble and choco chips with sauce.",           veg:true, options:[{label:"Mini",price:99},{label:"Pocket",price:119}] },
+      { id:"bw11", name:"Brownie Waffle",         desc:"Fudgy brownie bits and chocolate sauce.",              veg:true, options:[{label:"Mini",price:89},{label:"Pocket",price:119}] },
+      { id:"bw12", name:"Dry Fruit Delight",      desc:"Crunchy dry fruits with chocolate drizzle.",           veg:true, options:[{label:"Mini",price:99},{label:"Pocket",price:119}] },
+      { id:"bw13", name:"Lotus Biscoff Waffle",   desc:"Biscoff spread and crushed Lotus biscuits.",           veg:true, options:[{label:"Mini",price:99},{label:"Pocket",price:119}] }
+    ]
+  },
+  {
+    category: "Waffle Sandwich",
+    items: [
+      { id:"ws1", name:"Dark Chocolate",   desc:"Waffle sandwich filled with dark chocolate.",       veg:true, options:[{label:"",price:99}] },
+      { id:"ws2", name:"Oreo Creamy",      desc:"Creamy filling with crushed Oreo.",                 veg:true, options:[{label:"",price:109}] },
+      { id:"ws3", name:"Crispy Kit Kat",   desc:"Crispy KitKat and chocolate inside.",               veg:true, options:[{label:"",price:109}] },
+      { id:"ws4", name:"Nutella Crunch",   desc:"Nutella with a crunchy bite.",                      veg:true, options:[{label:"",price:109}] },
+      { id:"ws5", name:"Triple Chocolate", desc:"Dark, milk and white chocolate stuffed inside.",    veg:true, options:[{label:"",price:129}] },
+      { id:"ws6", name:"Dry Fruit & Nuts", desc:"Loaded with dry fruits and nuts.",                  veg:true, options:[{label:"",price:129}] }
+    ]
+  }
+];
+/* ===================== END OF EDITABLE SECTION ===================== */
+
+
+/* ---------- Table number from URL (?table=5) ---------- */
+const params = new URLSearchParams(location.search);
+const rawTable = (params.get("table") || "").trim();
+const TABLE = /^\d{1,3}$/.test(rawTable) ? rawTable : "";
+
+const $ = (id) => document.getElementById(id);
+document.title = CONFIG.shopName + " – Menu";
+$("shopName").firstChild.textContent = CONFIG.shopName;
+$("tagline").textContent = CONFIG.tagline;
+if (TABLE) { $("tableBadge").textContent = "Table " + TABLE; $("tableBadge").hidden = false; }
+
+/* ---------- State ---------- */
+const cart = {};          // key -> { qty, name, label, price }
+const lookup = {};        // key -> { name, label, price }
+const money = (n) => CONFIG.currency + n;
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
+/* ---------- Render menu ---------- */
+function ctrlHTML(key) {
+  const q = cart[key] ? cart[key].qty : 0;
+  return q === 0
+    ? `<button class="add" data-act="add" data-key="${key}">ADD</button>`
+    : `<div class="qty"><button data-act="dec" data-key="${key}" aria-label="Remove one">−</button><span>${q}</span><button data-act="add" data-key="${key}" aria-label="Add one">+</button></div>`;
+}
+
+function render() {
+  const tabs = $("tabs"), menu = $("menu");
+  let tabsHTML = "", menuHTML = "";
+  MENU.forEach((cat, i) => {
+    const sid = "cat-" + slug(cat.category);
+    tabsHTML += `<button data-target="${sid}" class="${i === 0 ? "active" : ""}">${cat.category}</button>`;
+    menuHTML += `<section id="${sid}"><h2>${cat.category}</h2>`;
+    cat.items.forEach((it) => {
+      menuHTML += `<div class="item">
+        <div class="item-head">
+          <span class="dot ${it.veg ? "" : "nonveg"}" title="${it.veg ? "Veg" : "Non-veg"}"></span>
+          <div><div class="item-name">${it.name}</div><div class="item-desc">${it.desc || ""}</div></div>
+        </div><div class="opts">`;
+      it.options.forEach((o, idx) => {
+        const key = it.id + "|" + idx;
+        lookup[key] = { name: it.name, label: o.label, price: o.price };
+        menuHTML += `<div class="opt">
+          <div class="opt-info">${o.label || "Price"}<b>${money(o.price)}</b></div>
+          <div id="ctrl-${key.replace("|", "-")}">${ctrlHTML(key)}</div>
+        </div>`;
+      });
+      menuHTML += `</div></div>`;
+    });
+    menuHTML += `</section>`;
+  });
+  tabs.innerHTML = tabsHTML;
+  menu.innerHTML = menuHTML;
+}
+
+/* ---------- Cart logic ---------- */
+function change(key, delta) {
+  const base = lookup[key];
+  const cur = cart[key] ? cart[key].qty : 0;
+  const next = Math.max(0, cur + delta);
+  if (next === 0) delete cart[key];
+  else cart[key] = { qty: next, name: base.name, label: base.label, price: base.price };
+  const holder = $("ctrl-" + key.replace("|", "-"));
+  if (holder) holder.innerHTML = ctrlHTML(key);
+  updateBar();
+}
+
+function totals() {
+  let count = 0, total = 0;
+  for (const k in cart) { count += cart[k].qty; total += cart[k].qty * cart[k].price; }
+  return { count, total };
+}
+
+function updateBar() {
+  const { count, total } = totals();
+  $("barCount").textContent = count + (count === 1 ? " item" : " items");
+  $("barTotal").textContent = money(total);
+  $("bar").classList.toggle("show", count > 0);
+}
+
+/* ---------- WhatsApp order ---------- */
+function buildMessage() {
+  const lines = [CONFIG.shopName + " - New Order"];
+  if (TABLE) lines.push("Table: " + TABLE);
+  for (const k in cart) {
+    const c = cart[k];
+    const label = c.label ? " (" + c.label + ")" : "";
+    lines.push(`${c.qty} x ${c.name}${label} ${money(c.qty * c.price)}`);
+  }
+  lines.push("Total: " + CONFIG.currency + " " + totals().total);
+  return lines.join("\n");
+}
+
+$("orderBtn").addEventListener("click", () => {
+  if (!totals().count) return;
+  const url = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(buildMessage());
+  window.open(url, "_blank");
+});
+
+/* ---------- Events ---------- */
+$("menu").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-act]");
+  if (!b) return;
+  change(b.dataset.key, b.dataset.act === "add" ? 1 : -1);
+});
+
+$("tabs").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-target]");
+  if (!b) return;
+  const el = $(b.dataset.target);
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+/* Highlight the active tab while scrolling */
+let ticking = false;
+function onScroll() {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => {
+    const offset = 140;
+    let current = MENU.length ? "cat-" + slug(MENU[0].category) : "";
+    document.querySelectorAll("section").forEach((s) => {
+      if (s.getBoundingClientRect().top <= offset) current = s.id;
+    });
+    // At the very bottom, select the last tab
+    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) {
+      const secs = document.querySelectorAll("section");
+      if (secs.length) current = secs[secs.length - 1].id;
+    }
+    document.querySelectorAll("#tabs button").forEach((t) => {
+      const on = t.dataset.target === current;
+      if (on && !t.classList.contains("active")) {
+        t.parentNode.scrollTo({ left: t.offsetLeft - 16, behavior: "smooth" });
+      }
+      t.classList.toggle("active", on);
+    });
+    ticking = false;
+  });
+}
+window.addEventListener("scroll", onScroll, { passive: true });
+
+/* ---------- Init ---------- */
+render();
+updateBar();
+</script>
+</body>
+</html>
